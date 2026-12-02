@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Метатеги description и keywords -->
+    <meta name="description" content="Информационный портал Военного факультета БГУИР: подготовка офицеров связи, информационная безопасность и современные радиоэлектронные системы.">
+    <meta name="keywords" content="Военный факультет, БГУИР, связь, информационная безопасность, курсанты, радиоэлектроника">
+    <title>ВФ БГУИР — Военный факультет</title>
+
+    <!-- Встроенный фавикон -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎖️</text></svg>">
+
+    <!-- Иконочный шрифт Font Awesome -->
+    <script>
+        document.write('<link rel="stylesheet" href="' + 'https:' + '//cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">');
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Шапка: LOGO -->
+    <header class="header">
+        <div class="logo">
+            <i class="fa-solid fa-star"></i> ВФ <span>БГУИР</span>
+        </div>
+    </header>
+
+    <!-- Навигация: 3 пункта меню -->
+    <nav class="navbar">
+        <a href="#articles"><i class="fa-solid fa-graduation-cap"></i> Кафедры</a>
+        <a href="#slider"><i class="fa-solid fa-satellite-dish"></i> Специальности</a>
+        <a href="#footer"><i class="fa-solid fa-location-dot"></i> Контакты</a>
+    </nav>
+
+    <!-- Основной контент: 2 карточки -->
+    <main class="container" id="articles">
+        <article class="card">
+            <div class="card-img">
+                <i class="fa-solid fa-tower-broadcast"></i>
+            </div>
+            <div class="card-body">
+                <h2>Кафедра связи и автоматизированных систем управления</h2>
+                <p>Подготовка высококвалифицированных военных инженеров в области современных систем радиосвязи, телекоммуникационных сетей и цифровых комплексов управления войсками.</p>
+                <a href="#slider" class="btn-read">read...</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-img">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="card-body">
+                <h2>Защита информации и радиоэлектронная борьба</h2>
+                <p>Освоение передовых методов криптографической защиты данных, обеспечения кибербезопасности информационно-вычислительных сетей и противодействия средствам разведки.</p>
+                <a href="#slider" class="btn-read">read...</a>
+            </div>
+        </article>
+    </main>
+
+    <!-- Нижний блок: Slider -->
+    <section class="slider-section" id="slider">
+        <div class="slider-wrapper">
+            <button class="slider-btn" id="prevBtn" aria-label="Назад"><i class="fa-solid fa-chevron-left"></i></button>
+            <div class="slider-content">
+                <h3>Направления подготовки</h3>
+                <p id="slideText">Инфокоммуникационные технологии (системы телекоммуникаций специального назначения).</p>
+            </div>
+            <button class="slider-btn" id="nextBtn" aria-label="Вперед"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <footer class="footer" id="footer">
+        <p>&copy; 2026 Военный факультет БГУИР | г. Минск, ул. П. Бровки, 6</p>
+    </footer>
+
+    <script>
+        const slides = [
+        "Инфокоммуникационные технологии (системы телекоммуникаций специального назначения).",
+        "Информационная безопасность (обеспечение безопасности информационных технологий).",
+        "Радиотехника (специальные системы радиолокации и радионавигации)."
+        ];
+        let currentSlide = 0;
+        const slideText = document.getElementById('slideText');
+
+        function changeSlide(direction) {
+        const outClass = direction === 'next' ? 'slide-out-left' : 'slide-out-right';
+        const inClass = direction === 'next' ? 'slide-out-right' : 'slide-out-left';
+
+        slideText.classList.add(outClass);
+
+        setTimeout(() => {
+        if (direction === 'next') {
+        currentSlide = (currentSlide + 1) % slides.length;
+        } else {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        }
+        slideText.textContent = slides[currentSlide];
+        slideText.classList.remove(outClass);
+        slideText.classList.add(inClass);
+
+        requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+        slideText.classList.remove(inClass);
+        });
+        });
+        }, 300);
+        }
+
+        document.getElementById('prevBtn').addEventListener('click', () => changeSlide('prev'));
+        document.getElementById('nextBtn').addEventListener('click', () => changeSlide('next'));
+    </script>
+</body>
+</html>
